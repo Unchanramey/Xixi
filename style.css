@@ -1,0 +1,67 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: white;
+}
+
+.logo {
+    font-weight: bold;
+    color: orange;
+}
+
+nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.btn {
+    background: orange;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    background: #f7d28b;
+}
+
+.hero img {
+    width: 300px;
+}
+
+.menu {
+    padding: 40px;
+    text-align: center;
+}
+
+.menu-item {
+    display: inline-block;
+    margin: 20px;
+}
+
+.menu-item img {
+    width: 200px;
+    border-radius: 10px;
+}
+
+.login {
+    width: 300px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.login input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+}

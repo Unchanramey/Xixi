@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Broke Coffee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif}
+
+/* NAVBAR */
+header{
+    position:fixed;top:0;width:100%;
+    background:rgba(0,0,0,.8);
+    display:flex;justify-content:space-between;
+    padding:15px 60px;z-index:1000
+}
+.logo{color:#ffcc00;font-size:22px;font-weight:600}
+nav a{color:white;margin:0 12px;text-decoration:none}
+nav a:hover{color:#ffcc00}
+.btn{background:#ffcc00;color:black;padding:8px 18px;border-radius:20px}
+
+/* SECTION */
+section{padding:120px 60px}
+
+/* HOME SLIDER */
+#home{min-height:100vh;background:#111;color:white}
+.slider{position:relative;overflow:hidden;border-radius:20px}
+.slides{display:flex;transition:.5s}
+.slide{
+    min-width:100%;height:700px;
+    background-size:cover;background-position:center
+}
+.slider-btn{
+    position:absolute;top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.5);
+    color:white;border:none;
+    font-size:30px;padding:10px 15px;
+    cursor:pointer
+}
+.prev{left:10px}
+.next{right:10px}
+
+/* MENU */
+.menu-section{
+    background:#f6f6f6;
+    padding:100px 60px;
+    text-align:center;
+}
+
+.menu-section h2{
+    margin-bottom:40px;
+    font-size:32px;
+}
+
+.menu-wrap{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.menu-box{
+    position:relative;
+    height:420px;
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+    transition:.4s;
+}
+
+.menu-box:hover{
+    transform:translateY(-10px);
+}
+
+.menu-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.menu-content{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:25px;
+    background:linear-gradient(to top, rgba(0,0,0,.8), transparent);
+    color:white;
+    text-align:left;
+}
+
+.menu-content h3{
+    font-size:20px;
+}
+
+.menu-content p{
+    font-size:14px;
+    opacity:.85;
+}
+
+.menu-content span{
+    display:inline-block;
+    margin-top:10px;
+    background:#ffcc00;
+    color:black;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:14px;
+}
+
+
+/* CONTACT */
+#contact{background:#111;color:white;text-align:center}
+.contact-info p{margin:10px 0}
+
+/* ORDER */
+#order{text-align:center;background:#fff}
+.order-box{max-width:450px;margin:auto}
+.order-box input,select{
+    width:100%;padding:12px;
+    margin:10px 0;border-radius:10px;
+    border:1px solid #ccc
+}
+.order-box button{
+    background:#ffcc00;border:none;
+    padding:12px 30px;border-radius:25px;
+    font-size:16px
+}
+
+/* FOOTER */
+footer{background:black;color:#aaa;text-align:center;padding:15px}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BROKE COFFEE</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+        <a href="#order" class="btn">Order</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+    <h1 style="margin-bottom:20px ">My personality before coffee: 404</h1>
+
+    <div class="slider">
+        <div class="slides" id="slides">
+            <div class="slide" style="background-image:url('https://i.pinimg.com/1200x/2b/5f/43/2b5f43b39083af8dffc4b6f0dcebc4c8.jpg')"></div>
+            <div class="slide" style="background-image:url('https://i.pinimg.com/1200x/ca/a5/36/caa536bd83dc91736ecad7a67cd06009.jpg')"></div>
+            <div class="slide" style="background-image:url('https://i.pinimg.com/1200x/84/f2/f9/84f2f921d86a4e4d5f23047cffcbac2f.jpg')"></div>
+            <div class="slide" style="background-image:url('https://i.pinimg.com/736x/d6/7a/3a/d67a3afd4be455a0a5c8a9d4c6c18405.jpg')"></div>
+        </div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)">‹</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">›</button>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+    <h2>Our Signature Drinks</h2>
+
+    <div class="menu-wrap">
+
+        <div class="menu-box" onclick="selectDrink('Iced Latte')">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+            <div class="menu-content">
+                <h3>Iced Latte</h3>
+                <p>Cold • Smooth • Creamy</p>
+                <span>$3.00</span>
+            </div>
+        </div>
+
+        <div class="menu-box" onclick="selectDrink('Cappuccino')">
+            <img src="https://i.pinimg.com/736x/c5/32/6c/c5326c019df501cd2360f76f60d8132a.jpg">
+            <div class="menu-content">
+                <h3>Cappuccino</h3>
+                <p>Rich Espresso Foam</p>
+                <span>$3.20</span>
+            </div>
+        </div>
+
+        <div class="menu-box" onclick="selectDrink('Caramel Latte')">
+            <img src="https://i.pinimg.com/736x/0d/87/b7/0d87b7503518acbce8cc2284f608b2d0.jpg">
+            <div class="menu-content">
+                <h3>Caramel Latte</h3>
+                <p>Sweet & Smooth</p>
+                <span>$3.70</span>
+            </div>
+        </div>
+
+    
+
+        <div class="menu-box" onclick="selectDrink('Mocha')">
+            <img src="https://i.pinimg.com/736x/e6/64/b2/e664b25ccda083ceef626b3da5f96a51.jpg">
+            <div class="menu-content">
+                <h3>Matcha Stawberry</h3>
+                <p>Stawberry Matcha</p>
+                <span>$3.50</span>
+            </div>
+        </div>
+
+        <div class="menu-box" onclick="selectDrink('Cold Brew')">
+            <img src="https://i.pinimg.com/1200x/1d/73/c3/1d73c301a9a6c3d1b8a374f92fda1983.jpg">
+            <div class="menu-content">
+                <h3>Matcha</h3>
+                <p>Matcha latte</p>
+                <span>$3.00</span>
+            </div>
+        </div>
+
+        <div class="menu-box" onclick="selectDrink('Milk Coffee')">
+            <img src="https://i.pinimg.com/1200x/26/ca/6d/26ca6deba564f3d7256c6a563a5c5ef4.jpg">
+            <div class="menu-content">
+                <h3>Lemon Tea</h3>
+                <p>Fresh</p>
+                <span>$2.60</span>
+            </div>
+        </div>
+
+        <div class="menu-box" onclick="selectDrink('Vanilla Latte')">
+            <img src="https://i.pinimg.com/736x/8a/2e/f6/8a2ef69984cf5217ba4d5fd178dc5b69.jpg">
+            <div class="menu-content">
+                <h3>Brown sugar iced Latte</h3>
+                <p>Soft & Sweet</p>
+                <span>$3.40</span>
+            </div>
+        </div>
+         <div class="menu-box" onclick="selectDrink('Vanilla Latte')">
+            <img src="https://i.pinimg.com/736x/d7/e6/85/d7e685121ebd9a491a94ba238392ecc3.jpg">
+            <div class="menu-content">
+                <h3>Bakery-Style Almond Croissants</h3>
+                <span>$3.00</span>
+            </div>
+        </div>
+         <div class="menu-box" onclick="selectDrink('Vanilla Latte')">
+            <img src="https://i.pinimg.com/1200x/bd/4d/f1/bd4df14ed81d5e056c34fb310292c715.jpg">
+            <div class="menu-content">
+                <h3>Matcha Glazed Croissant Delight</h3>
+                <p></p>
+                <span>$3.50</span>
+            </div>
+        </div>
+         <div class="menu-box" onclick="selectDrink('Vanilla Latte')">
+            <img src="https://i.pinimg.com/1200x/cf/9b/af/cf9bafa8f904bb4c2aacf06cebf46331.jpg">
+            <div class="menu-content">
+                <h3><h3>Chocolate Almond Croissants</h3></h3>
+                <span>$3.50</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<div class="contact-info">
+<p>📧 Email: brokecoffee@gmail.com</p>
+<p>📞 Phone: 012 345 678</p>
+<p>📘 Facebook: facebook.com/brokecoffee</p>
+</div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+<h2>Order Coffee</h2>
+<div class="order-box">
+<input type="text" placeholder="Username">
+<input type="tel" placeholder="Phone Number">
+<input type="text" placeholder="Location">
+<input type="text" id="drinkName" placeholder="Drink Name">
+<select>
+<option>Size</option>
+<option>Small</option>
+<option>Medium</option>
+<option>Large</option>
+</select>
+<input type="number" placeholder="Quantity">
+<button>Place Order</button>
+</div>
+</section>
+
+<footer>
+© 2026 BROKE Coffee
+</footer>
+
+<script>
+let index=0;
+function moveSlide(step){
+    const slides=document.getElementById("slides");
+    index+=step;
+    if(index<0)index=3;
+    if(index>3)index=0;
+    slides.style.transform=`translateX(-${index*100}%)`;
+}
+
+function selectDrink(name){
+    document.getElementById("drinkName").value=name;
+    location.href="#order";
+}
+</script>
+
+</body>
+</html>
